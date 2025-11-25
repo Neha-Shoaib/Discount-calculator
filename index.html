@@ -1,0 +1,31 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount calculator</title>
+</head>
+<body>
+    <h1>Discount on Oil</h1>
+    <script>
+    let products = [
+    { name: "oil", price: 500 },
+    { name: "bodywash", price: 720 },
+    { name: "facewash", price: 350 },
+    { name: "conditioner", price: 400 }
+];
+console.log("Initial price of oil: 500");
+let discount=10;
+let discountPercentage= 10/100;
+for (let i = 0; i < products.length; i++) {
+    if (products[i].name.toLowerCase() === "oil") {
+        let discount = products[i].price * discountPercentage;
+        products[i].price = products[i].price - discount;
+    }
+}
+console.log("Prices after discount:");
+products.forEach(product => {
+    console.log(`${product.name}: Rs. ${product.price}`);
+});
+</script>
+</body>
+</html>
